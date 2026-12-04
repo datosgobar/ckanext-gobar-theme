@@ -28,7 +28,9 @@
   {% set frecuencia = h.scheming_choices_label(h.scheming_field_choices(f_freq), pkg.dataset_accrualPeriodicity) if f_freq and pkg.dataset_accrualPeriodicity else '' %}
   {# Los rótulos del codelist vienen como "R/P1M (mensualmente)": se muestra solo el texto. #}
   {% if '(' in frecuencia %}{% set frecuencia = frecuencia.split('(', 1)[1].rstrip(')') | capitalize %}{% endif %}
-  {% set modificado = pkg.dataset_modified or pkg.metadata_modified %}
+  {#- Última actualización: solo dataset_modified (lo calcula dgobar-lifecycle a partir
+      de los datos). Sin respaldo: si no hay fecha, queda vacío. -#}
+  {% set modificado = pkg.dataset_modified %}
   {% set tags = pkg.tags | sort(attribute='display_name') %}
   <dl class="gobar-datos-generales">
     {% if pkg.organization %}
@@ -38,8 +40,9 @@
     {% if frecuencia %}
       <div><dt>{{ _('Frecuencia de actualización') }}</dt><dd>{{ frecuencia }}</dd></div>
     {% endif %}
-    {% if modificado %}
-      <div><dt>{{ _('Última actualización') }}</dt><dd>{{ h.render_datetime(modificado) }}</dd></div>
+    <div><dt>{{ _('Última actualización') }}</dt><dd>{{ h.render_datetime(modificado) if modificado }}</dd></div>
+    {% if pkg.metadata_modified %}
+      <div><dt>{{ _('Última actualización de metadatos') }}</dt><dd>{{ h.render_datetime(pkg.metadata_modified) }}</dd></div>
     {% endif %}
     <div><dt>{{ _('License') }}</dt><dd>{% snippet "snippets/license.html", pkg_dict=pkg, text_only=True %}</dd></div>
     {% if tags %}

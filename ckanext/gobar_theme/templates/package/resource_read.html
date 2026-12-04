@@ -36,10 +36,8 @@
         {% if formato %}
           <div><dt>{{ _('Format') }}</dt><dd>{{ formato }}</dd></div>
         {% endif %}
-        {% set actualizado = res.last_modified or res.created %}
-        {% if actualizado %}
-          <div><dt>{{ _('Data last updated') }}</dt><dd>{{ h.render_datetime(actualizado) }}</dd></div>
-        {% endif %}
+        {#- Solo last_modified: sin respaldo a created ni metadata_modified. Si no hay, queda vacío. -#}
+        <div><dt>{{ _('Última actualización') }}</dt><dd>{{ h.render_datetime(res.last_modified) if res.last_modified }}</dd></div>
         <div><dt>{{ _('License') }}</dt><dd>{% snippet "snippets/license.html", pkg_dict=pkg, text_only=True %}</dd></div>
       </dl>
       {#- ponytail: ventana fija de 8 alrededor del recurso activo; la lista completa queda en el dataset. -#}
