@@ -15,7 +15,7 @@ body.homepage .main { padding: 0; }
 /* ── Aviso nueva versión ── */
 .gobar-version-banner { background: var(--gobar-primary-darker); padding: 10px 0; }
 .gobar-version-banner p { font-family: var(--font-cuerpo); font-size: 14px; color: var(--gobar-blanco); text-align: center; margin: 0; }
-.gobar-version-banner a { color: var(--gobar-violeta-light); text-decoration: underline; }
+.gobar-version-banner a { color: color-mix(in oklab, var(--gobar-accent) 70%, white); text-decoration: underline; }
 .gobar-version-banner a:hover { color: var(--gobar-blanco); }
 
 /* ── Hero claro ── */
