@@ -73,7 +73,8 @@
   {# El estado solo se muestra cuando NO es el estado "normal" (actualizado):
      se exhibe únicamente para estados marcados (desactualizado / sin mantenimiento). #}
   {% set show_status = status_label and status_label|lower not in ['actualizado'] %}
-  {% set modified = package.metadata_modified %}
+  {#- Misma fecha que "Última actualización" en la página del dataset: solo dataset_modified. -#}
+  {% set modified = package.dataset_modified %}
   {% if has_res or show_status or modified %}
     <div class="gobar-card-footer">
       {% block resources %}
@@ -92,7 +93,7 @@
           <span class="gobar-card-status" data-status="{{ status_label }}">{{ status_label }}</span>
         {% endif %}
         {% if modified %}
-          <span class="gobar-card-date">{{ _('Última modificación:') }} {{ h.gobar_format_date(modified) }}</span>
+          <span class="gobar-card-date">{{ _('Última actualización:') }} {{ h.gobar_format_date(modified) }}</span>
         {% endif %}
       </div>
     </div>

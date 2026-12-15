@@ -8,17 +8,17 @@
      porque el truncate ya viene aplicado adentro del bloque de core.
   2) Agrega una línea de metadatos debajo del título: formato y fecha de
      última modificación.
-     last_modified es la fecha del archivo y puede venir vacía si el recurso
-     nunca se re-subió: en ese caso se cae a metadata_modified y luego a created.
+     Solo last_modified (fecha de los datos: upload o header Last-Modified
+     que consulta dgobar-lifecycle). Sin respaldo: si no hay, no se muestra.
 #}
 {% block resource_item_title %}
   <a class="heading" href="{{ url }}" title="{{ res.name or res.description }}">
     {{ h.resource_display_name(res) }}<span class="format-label" property="dc:format" data-format="{{ res.format.lower() or 'data' }}">{{ h.get_translated(res, 'format') }}</span>
   </a>
-  {% set res_modified = res.last_modified or res.metadata_modified or res.created %}
+  {% set res_modified = res.last_modified %}
   <div class="gobar-res-meta">
     {%- if res.format %}<span class="gobar-res-format">{{ h.get_translated(res, 'format') }}</span>{% endif -%}
-    {%- if res_modified %}<span class="gobar-res-date">{{ _('Modificado') }} {{ h.gobar_format_date(res_modified) }}</span>{% endif -%}
+    {%- if res_modified %}<span class="gobar-res-date">{{ _('Última actualización:') }} {{ h.gobar_format_date(res_modified) }}</span>{% endif -%}
   </div>
 {% endblock %}
 
