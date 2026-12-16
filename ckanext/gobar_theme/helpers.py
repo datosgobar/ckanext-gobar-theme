@@ -263,7 +263,8 @@ def gobar_comunidad_list() -> list[dict[str, str]]:
 # ponytail: lista fija en código, como gobar_productos_list(); pasar a un
 # archivo/config si los organismos empiezan a pedir altas seguido.
 # base_url vacía = el organismo no publica una URL base única (solo docs).
-GOBAR_APIS_OTROS = [
+# Los portales CKAN (organismos, provincias) comparten la doc de la API de CKAN.
+GOBAR_APIS_NACIONALES = [
     {
         "title": "Banco Central (BCRA)",
         "organismo": "Banco Central de la República Argentina",
@@ -296,12 +297,115 @@ GOBAR_APIS_OTROS = [
         "docs_url": "https://resultados.mininterior.gob.ar/desarrollo",
         "acceso": "Libre, sin registro",
     },
+    {
+        "title": "Geoservicios del IGN",
+        "organismo": "Instituto Geográfico Nacional",
+        "description": "Capas geográficas oficiales por WMS y WFS: límites, hidrografía, vías de comunicación y más.",
+        "base_url": "https://wms.ign.gob.ar/geoserver/ows",
+        "docs_url": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/ServiciosOGC",
+        "acceso": "Libre, sin registro",
+    },
+]
+
+GOBAR_APIS_PORTALES = [
+    {
+        "title": "Datos Agroindustria",
+        "organismo": "Secretaría de Agricultura, Ganadería y Pesca",
+        "description": "Producción agrícola, ganadera y pesquera, precios y comercio del sector.",
+        "base_url": "https://datos.magyp.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos Energía",
+        "organismo": "Secretaría de Energía",
+        "description": "Producción de petróleo y gas, generación eléctrica, combustibles y tarifas.",
+        "base_url": "https://datos.energia.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos Producción",
+        "organismo": "Ministerio de Economía",
+        "description": "Empresas, empleo, industria y comercio exterior.",
+        "base_url": "https://datos.produccion.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos Salud",
+        "organismo": "Ministerio de Salud",
+        "description": "Establecimientos, vigilancia epidemiológica, estadísticas vitales y programas de salud.",
+        "base_url": "https://datos.salud.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos Transporte",
+        "organismo": "Secretaría de Transporte",
+        "description": "Uso de SUBE, recorridos, estaciones y transporte de cargas y pasajeros.",
+        "base_url": "https://datos.transporte.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos Cultura",
+        "organismo": "Secretaría de Cultura",
+        "description": "Espacios culturales, patrimonio, industrias creativas y consumos culturales.",
+        "base_url": "https://datos.cultura.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos Interior",
+        "organismo": "Ministerio del Interior",
+        "description": "Información electoral, municipios y relaciones con las provincias.",
+        "base_url": "https://datos.mininterior.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Datos ACUMAR",
+        "organismo": "Autoridad de Cuenca Matanza Riachuelo",
+        "description": "Calidad de agua y aire, industrias y obras en la cuenca Matanza Riachuelo.",
+        "base_url": "https://datos.acumar.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+]
+
+GOBAR_APIS_SUBNACIONALES = [
+    {
+        "title": "BA Data",
+        "organismo": "Ciudad de Buenos Aires",
+        "description": "Catálogo de datos abiertos de la Ciudad: movilidad, presupuesto, salud, educación y más.",
+        "base_url": "https://data.buenosaires.gob.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "API Transporte",
+        "organismo": "Ciudad de Buenos Aires",
+        "description": "Posición en tiempo real de colectivos, subtes y trenes, Ecobici y estado del tránsito.",
+        "base_url": "https://apitransporte.buenosaires.gob.ar/",
+        "docs_url": "https://api-transporte.buenosaires.gob.ar/console/",
+        "acceso": "Requiere registro gratuito",
+    },
+    {
+        "title": "Datos Abiertos Mendoza",
+        "organismo": "Provincia de Mendoza",
+        "description": "Catálogo de datos abiertos de la provincia de Mendoza.",
+        "base_url": "https://datosabiertos.mendoza.gov.ar/api/3/action/",
+        "docs_url": "https://docs.ckan.org/en/2.11/api/",
+        "acceso": "Libre, sin registro",
+    },
 ]
 
 
 def gobar_apis_list() -> list[dict[str, Any]]:
     """Grupos de la página /apis: las de la Dirección (incluida la CKAN de
-    este mismo portal, con su URL real) y las de otros organismos."""
+    este mismo portal, con su URL real), otros organismos nacionales, sus
+    portales CKAN y provincias/municipios."""
     site_url = str(toolkit.config.get("ckan.site_url", "") or "").rstrip("/")
     propias = [
         {
@@ -328,7 +432,9 @@ def gobar_apis_list() -> list[dict[str, Any]]:
     ]
     return [
         {"id": "propias", "title": "De la Dirección de Datos Abiertos", "apis": propias},
-        {"id": "organismos", "title": "De otros organismos", "apis": GOBAR_APIS_OTROS},
+        {"id": "nacionales", "title": "De otros organismos nacionales", "apis": GOBAR_APIS_NACIONALES},
+        {"id": "portales", "title": "Portales de datos de organismos nacionales", "apis": GOBAR_APIS_PORTALES},
+        {"id": "subnacionales", "title": "De provincias y municipios", "apis": GOBAR_APIS_SUBNACIONALES},
     ]
 
 
