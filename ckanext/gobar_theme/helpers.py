@@ -305,6 +305,30 @@ GOBAR_APIS_NACIONALES = [
         "docs_url": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/ServiciosOGC",
         "acceso": "Libre, sin registro",
     },
+    {
+        "title": "Web Services de ARCA",
+        "organismo": "Agencia de Recaudación y Control Aduanero",
+        "description": "Factura electrónica, padrones de contribuyentes y otros servicios tributarios y aduaneros (SOAP).",
+        "base_url": "",
+        "docs_url": "https://www.afip.gob.ar/ws/",
+        "acceso": "Requiere certificado digital",
+    },
+    {
+        "title": "Geoservicios de Transporte",
+        "organismo": "Secretaría de Transporte",
+        "description": "Más de 180 capas por WMS: red vial y ferroviaria, puertos, aeropuertos y transporte de pasajeros.",
+        "base_url": "https://ide.transporte.gob.ar/geoserver/ows",
+        "docs_url": "https://ide.transporte.gob.ar/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Geoservicios del Mapa Educativo",
+        "organismo": "Secretaría de Educación",
+        "description": "Establecimientos educativos de todo el país por WMS y WFS.",
+        "base_url": "https://mapa.educacion.gob.ar/geoserver/ows",
+        "docs_url": "https://mapa.educacion.gob.ar/",
+        "acceso": "Libre, sin registro",
+    },
 ]
 
 GOBAR_APIS_SUBNACIONALES = [
@@ -315,6 +339,30 @@ GOBAR_APIS_SUBNACIONALES = [
         "base_url": "https://apitransporte.buenosaires.gob.ar/",
         "docs_url": "https://api-transporte.buenosaires.gob.ar/console/",
         "acceso": "Requiere registro gratuito",
+    },
+    {
+        "title": "APIs USIG",
+        "organismo": "Ciudad de Buenos Aires",
+        "description": "Normalización y geocodificación de direcciones, callejero, búsqueda de lugares y datos útiles por dirección.",
+        "base_url": "https://ws.usig.buenosaires.gob.ar/",
+        "docs_url": "https://usig.buenosaires.gob.ar/apis/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Geoservicios IDECOR",
+        "organismo": "Provincia de Córdoba",
+        "description": "Catastro, valuaciones, relieve, imágenes y cientos de capas provinciales por WMS y WFS.",
+        "base_url": "https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/ows",
+        "docs_url": "https://www.idecor.gob.ar/web-service-y-apis/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Geoservicios IDESF",
+        "organismo": "Provincia de Santa Fe",
+        "description": "Capas de la Infraestructura de Datos Espaciales de Santa Fe por WMS: límites, escuelas, salud y más.",
+        "base_url": "https://aswe.santafe.gov.ar/idesf/wms",
+        "docs_url": "https://www.santafe.gob.ar/idesf/geoportal/paginas/servicios-OGC",
+        "acceso": "Libre, sin registro",
     },
 ]
 
