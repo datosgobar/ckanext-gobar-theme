@@ -259,6 +259,79 @@ def gobar_comunidad_list() -> list[dict[str, str]]:
     ]
 
 
+# ── Contenido de /apis (solo perfil datosgobar) ──
+# ponytail: lista fija en código, como gobar_productos_list(); pasar a un
+# archivo/config si los organismos empiezan a pedir altas seguido.
+# base_url vacía = el organismo no publica una URL base única (solo docs).
+GOBAR_APIS_OTROS = [
+    {
+        "title": "Banco Central (BCRA)",
+        "organismo": "Banco Central de la República Argentina",
+        "description": "Estadísticas cambiarias y monetarias, Central de Deudores y cheques denunciados.",
+        "base_url": "https://api.bcra.gob.ar/",
+        "docs_url": "https://www.bcra.gob.ar/apis-banco-central/",
+        "acceso": "Libre, sin registro",
+    },
+    {
+        "title": "Catálogo API-INDEC",
+        "organismo": "Instituto Nacional de Estadística y Censos",
+        "description": "Estadísticas oficiales del INDEC para integrar en tableros, análisis y sistemas.",
+        "base_url": "",
+        "docs_url": "https://api.indec.gob.ar/",
+        "acceso": "Libre y gratuito",
+    },
+    {
+        "title": "Presupuesto Abierto",
+        "organismo": "Oficina Nacional de Presupuesto",
+        "description": "Crédito, recursos y ejecución física y financiera del Presupuesto Nacional.",
+        "base_url": "https://www.presupuestoabierto.gob.ar/api/v1/",
+        "docs_url": "https://www.presupuestoabierto.gob.ar/api/",
+        "acceso": "Requiere token gratuito",
+    },
+    {
+        "title": "Resultados Electorales",
+        "organismo": "Dirección Nacional Electoral",
+        "description": "Resultados provisionales de las elecciones nacionales históricas.",
+        "base_url": "",
+        "docs_url": "https://resultados.mininterior.gob.ar/desarrollo",
+        "acceso": "Libre, sin registro",
+    },
+]
+
+
+def gobar_apis_list() -> list[dict[str, Any]]:
+    """Grupos de la página /apis: las de la Dirección (incluida la CKAN de
+    este mismo portal, con su URL real) y las de otros organismos."""
+    site_url = str(toolkit.config.get("ckan.site_url", "") or "").rstrip("/")
+    propias = [
+        {
+            "title": "API de este portal (CKAN)",
+            "description": "Metadatos de todos los datasets, recursos, organismos y temas publicados acá.",
+            "base_url": site_url + "/api/3/action/",
+            "docs_url": "https://datosgobar.github.io/guias-andino/uso/desarrolladores/",
+            "acceso": "Libre, sin registro",
+        },
+        {
+            "title": "Series de Tiempo",
+            "description": "Indicadores de toda la Administración Pública Nacional con su evolución en el tiempo, filtrables y agregables.",
+            "base_url": "https://apis.datos.gob.ar/series/api/",
+            "docs_url": "https://datosgobar.github.io/series-tiempo-ar-api/",
+            "acceso": "Libre, sin registro",
+        },
+        {
+            "title": "Georef",
+            "description": "Normaliza y geocodifica provincias, departamentos, municipios, localidades, calles y direcciones.",
+            "base_url": "https://apis.datos.gob.ar/georef/api/",
+            "docs_url": "https://datosgobar.github.io/georef-ar-api/",
+            "acceso": "Libre, sin registro",
+        },
+    ]
+    return [
+        {"id": "propias", "title": "De la Dirección de Datos Abiertos", "apis": propias},
+        {"id": "organismos", "title": "De otros organismos", "apis": GOBAR_APIS_OTROS},
+    ]
+
+
 def gobar_get_config(key: str, default: str = "") -> str:
     return toolkit.config.get(key, default)
 
@@ -653,6 +726,7 @@ def get_helpers() -> dict[str, Any]:
         "gobar_format_date": gobar_format_date,
         "gobar_productos_list": gobar_productos_list,
         "gobar_comunidad_list": gobar_comunidad_list,
+        "gobar_apis_list": gobar_apis_list,
         # Facetas
         "gobar_facet_label": gobar_facet_label,
     }

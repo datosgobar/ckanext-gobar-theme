@@ -1,0 +1,52 @@
+{% extends "page.html" %}
+
+{% block subtitle %}APIs{% endblock %}
+
+{# Página propia del perfil datosgobar (views.apis_bp): una columna, sin
+   breadcrumb ni sidebar. Filas en línea separadas por filetes, sin tarjetas. #}
+{% block content %}
+<div class="main gobar-apis">
+  <div class="container">
+    <header class="gobar-apis-intro">
+      <div class="gobar-section-label">Para desarrolladores</div>
+      <h1>APIs</h1>
+      <p>Servicios para consultar datos públicos desde tu código: los de la Dirección de Datos Abiertos y los que publican otros organismos del Estado nacional.</p>
+    </header>
+
+    {% for grupo in h.gobar_apis_list() %}
+    <section class="gobar-apis-grupo" aria-labelledby="apis-{{ grupo.id }}">
+      <h2 id="apis-{{ grupo.id }}">{{ grupo.title }}</h2>
+      <ul class="gobar-apis-lista">
+        {% for api in grupo.apis %}
+        <li class="gobar-api">
+          <div class="gobar-api-texto">
+            <h3>{{ api.title }}</h3>
+            <p class="gobar-api-meta">
+              {% if api.organismo %}<span>{{ api.organismo }}</span>{% endif %}
+              <span>{{ api.acceso }}</span>
+            </p>
+            <p>{{ api.description }}</p>
+          </div>
+          <div class="gobar-api-acciones">
+            {% if api.base_url %}
+            <code class="gobar-api-url">{{ api.base_url }}</code>
+            {% endif %}
+            <div class="gobar-api-botones">
+              <a class="gobar-api-docs" href="{{ api.docs_url }}" target="_blank" rel="noopener noreferrer">
+                Documentación <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (se abre en otra pestaña)</span>
+              </a>
+              {% if api.base_url %}
+              <button type="button" class="btn btn-sm gobar-copiar" data-gobar-copiar="{{ api.base_url }}" data-copiado="URL copiada" aria-label="Copiar la URL base de {{ api.title }}">
+                <i class="fa fa-copy" aria-hidden="true"></i> <span class="gobar-copiar-label" aria-live="polite">Copiar URL</span>
+              </button>
+              {% endif %}
+            </div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
