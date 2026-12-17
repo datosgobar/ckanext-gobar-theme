@@ -91,3 +91,39 @@ def test_footer_contacto_muestra_solo_lo_configurado():
     assert 'href="tel:+54114000-0000"' in html
     assert 'href="mailto:datos@org.gob.ar"' in html
     assert '<span>' not in html
+
+
+def test_vista_tabla_body_con_un_solo_class_y_dt_view():
+    """La vista previa de tablas (datatables_view) necesita dt-view en el
+    <body>: sin esa clase, el initComplete de core falla y el "Procesando..."
+    queda girando para siempre. Se arma la cadena real con stand-ins de los
+    templates de core (base y el bodytag de datatables_view de CKAN 2.11)."""
+    from types import SimpleNamespace
+
+    def leer(rel):
+        with open(os.path.join(TEMPLATES_DIR, rel), encoding='utf-8') as f:
+            return CKAN_TAGS.sub('', f.read())
+
+    gobar_base = leer('base.html').replace('{%  ckan_extends %}', '', 1)
+    loader = jinja2.DictLoader({
+        'core_base.html': '<body{% block bodytag %} data-site-root="/"'
+                          '{% endblock %}></body>',
+        'gobar_base.html': '{% extends "core_base.html" %}' + gobar_base,
+        'core_dt.html': '{% extends "gobar_base.html" %}{% block bodytag %}'
+                        '{{ super() }} {% if h.resource_view_get_fields(resource) %}'
+                        'class="dt-view"{% endif %}{% endblock %}',
+        'gobar_dt.html': '{% extends "core_dt.html" %}'
+                         + leer('datatables/datatables_view.html'),
+    })
+    env = jinja2.Environment(loader=loader, extensions=JINJA_EXT)
+    h = SimpleNamespace(
+        gobar_theme_profile=lambda: 'datosgobar',
+        url_for_static=lambda p: '/' + p,
+        gobar_color_overrides_style=lambda: '',
+        resource_view_get_fields=lambda r: ['campo'])
+    html = env.get_template('gobar_dt.html').render(
+        h=h, request=SimpleNamespace(path='/dataset/x/resource/y'), resource={})
+    clases = re.findall(r'\sclass="([^"]*)"', html)
+    assert len(clases) == 1, html
+    assert 'dt-view' in clases[0].split()
+    assert 'theme-profile-datosgobar' in clases[0].split()

@@ -1,0 +1,17 @@
+{% ckan_extends %}
+
+{#
+  Override de ckanext-gobar-theme — vista previa de tablas (datatables_view).
+  Core agrega class="dt-view" al <body> después de super(), pero el
+  base.html del tema ya pone su propio class="theme-profile-...". Con dos
+  atributos class el navegador se queda con el primero, el <body> pierde
+  dt-view y el initComplete de datatablesview.js falla en
+  getElementsByClassName('dt-view')[0]. Como DataTables oculta el
+  "Procesando..." recién después de initComplete, la animación de carga
+  no se detiene nunca.
+  super.super() salta el bodytag de core (el del class repetido) y usa el
+  de base.html; dt-view entra por gobar_body_class en el mismo atributo.
+#}
+{% block bodytag %}{{ super.super() }}{% endblock %}
+
+{% block gobar_body_class %}{% if h.resource_view_get_fields(resource) %} dt-view{% endif %}{% endblock %}
