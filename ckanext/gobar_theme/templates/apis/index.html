@@ -2,34 +2,70 @@
 
 {% block subtitle %}APIs{% endblock %}
 
-{# Página propia del perfil datosgobar (views.apis_bp): una columna, sin
-   breadcrumb ni sidebar. Filas en línea separadas por filetes, sin tarjetas. #}
+{# Página propia del perfil datosgobar (views.apis_bp): sin breadcrumb ni
+   sidebar. Cabecera en dos columnas (intro | filtros) y filas en tres
+   (nombre y organismo | descripción | tipo, acceso y acciones). Los filtros
+   los arma gobar-apis.js; sin JS quedan ocultos y se ve la lista completa. #}
 {% block content %}
+{% set grupos = h.gobar_apis_list() %}
 <div class="main gobar-apis">
   <div class="container">
-    <header class="gobar-apis-intro">
-      <div class="gobar-section-label">Para desarrolladores</div>
-      <h1>APIs</h1>
-      <p>Servicios para consultar datos públicos desde tu código: los de la Dirección de Datos Abiertos y los que publican otros organismos nacionales, provincias y municipios.</p>
+    <header class="gobar-apis-head">
+      <div class="gobar-apis-intro">
+        <div class="gobar-section-label">Para desarrolladores</div>
+        <h1>APIs</h1>
+        <p>Servicios de datos abiertos para consultar desde tu código: los de la Dirección de Datos Abiertos y los que publican otros organismos nacionales, provincias y municipios.</p>
+      </div>
+
+      <form class="gobar-apis-filtros" data-gobar-apis-filtros hidden onsubmit="return false">
+        <label class="gobar-apis-filtro">
+          <span>Origen</span>
+          <select class="form-select form-control" data-filtro="grupo">
+            <option value="">Todas</option>
+            {% for grupo in grupos %}
+            <option value="{{ grupo.id }}">{{ grupo.short }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="gobar-apis-filtro">
+          <span>Tipo</span>
+          <select class="form-select form-control" data-filtro="tipo">
+            <option value="">Todos</option>
+            <option value="rest">REST</option>
+            <option value="geo">Geoservicios (WMS/WFS)</option>
+          </select>
+        </label>
+        <p class="gobar-apis-resultado" aria-live="polite" data-gobar-apis-resultado></p>
+      </form>
     </header>
 
-    {% for grupo in h.gobar_apis_list() %}
-    <section class="gobar-apis-grupo" aria-labelledby="apis-{{ grupo.id }}">
-      <h2 id="apis-{{ grupo.id }}">{{ grupo.title }}</h2>
+    {% for grupo in grupos %}
+    <section class="gobar-apis-grupo" id="apis-{{ grupo.id }}" data-grupo="{{ grupo.id }}" aria-labelledby="apis-{{ grupo.id }}-titulo">
+      <h2 id="apis-{{ grupo.id }}-titulo">{{ grupo.title }}</h2>
       <ul class="gobar-apis-lista">
         {% for api in grupo.apis %}
-        <li class="gobar-api">
-          <div class="gobar-api-texto">
+        <li class="gobar-api" data-tipo="{{ api.tipo }}">
+          {# .gobar-api-info es display: contents en desktop (tres columnas) y
+             un bloque en pantallas medianas (nombre y descripción apilados). #}
+          <div class="gobar-api-info">
+          <div class="gobar-api-nombre">
             <h3>{{ api.title }}</h3>
-            <p class="gobar-api-meta">
-              {% if api.organismo %}<span>{{ api.organismo }}</span>{% endif %}
-              <span>{{ api.acceso }}</span>
-            </p>
-            <p>{{ api.description }}</p>
+            {% if api.organismo %}<p class="gobar-api-meta">{{ api.organismo }}</p>{% endif %}
+          </div>
+          <p class="gobar-api-desc">{{ api.description }}</p>
           </div>
           <div class="gobar-api-acciones">
+            <ul class="gobar-api-tags">
+              <li class="gobar-api-tag gobar-api-tag-protocolo"><span class="sr-only">Protocolo: </span>{{ api.protocolo }}</li>
+              <li class="gobar-api-tag{% if api.acceso_requiere %} gobar-api-tag-requiere{% endif %}">
+                {% if api.acceso_requiere %}<i class="fa fa-key" aria-hidden="true"></i> {% endif %}{{ api.acceso_label }}
+              </li>
+            </ul>
             {% if api.base_url %}
-            <code class="gobar-api-url">{{ api.base_url }}</code>
+            {# El host no se corta (evita "idecor-" / "ws…", que parece separación
+               en sílabas); el path puede pasar a la línea siguiente. #}
+            {% set partes = api.base_url.split('/', 3) %}
+            <code class="gobar-api-url"><span class="gobar-api-host">{{ partes[0] }}//{{ partes[2] }}/</span>{% if partes|length > 3 and partes[3] %}<wbr>{{ partes[3] }}{% endif %}</code>
             {% endif %}
             <div class="gobar-api-botones">
               <a class="gobar-api-docs" href="{{ api.docs_url }}" target="_blank" rel="noopener noreferrer">
@@ -47,6 +83,7 @@
       </ul>
     </section>
     {% endfor %}
+    <p class="gobar-apis-vacio" data-gobar-apis-vacio hidden>No hay APIs con esa combinación de filtros.</p>
   </div>
 </div>
 {% endblock %}

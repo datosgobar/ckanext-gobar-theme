@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 from datetime import datetime
 from typing import Any
 from urllib.parse import quote
+
+import yaml
 
 import ckan.plugins.toolkit as toolkit
 import ckan.model as model
@@ -260,137 +263,50 @@ def gobar_comunidad_list() -> list[dict[str, str]]:
 
 
 # ── Contenido de /apis (solo perfil datosgobar) ──
-# ponytail: lista fija en código, como gobar_productos_list(); pasar a un
-# archivo/config si los organismos empiezan a pedir altas seguido.
-# base_url vacía = el organismo no publica una URL base única (solo docs).
-# No se listan APIs CKAN: ni la de este portal ni las de otros portales de datos.
-GOBAR_APIS_NACIONALES = [
-    {
-        "title": "Banco Central (BCRA)",
-        "organismo": "Banco Central de la República Argentina",
-        "description": "Estadísticas cambiarias y monetarias, Central de Deudores y cheques denunciados.",
-        "base_url": "https://api.bcra.gob.ar/",
-        "docs_url": "https://www.bcra.gob.ar/apis-banco-central/",
-        "acceso": "Libre, sin registro",
-    },
-    {
-        "title": "Catálogo API-INDEC",
-        "organismo": "Instituto Nacional de Estadística y Censos",
-        "description": "Estadísticas oficiales del INDEC para integrar en tableros, análisis y sistemas.",
-        "base_url": "",
-        "docs_url": "https://api.indec.gob.ar/",
-        "acceso": "Libre y gratuito",
-    },
-    {
-        "title": "Presupuesto Abierto",
-        "organismo": "Oficina Nacional de Presupuesto",
-        "description": "Crédito, recursos y ejecución física y financiera del Presupuesto Nacional.",
-        "base_url": "https://www.presupuestoabierto.gob.ar/api/v1/",
-        "docs_url": "https://www.presupuestoabierto.gob.ar/api/",
-        "acceso": "Requiere token gratuito",
-    },
-    {
-        "title": "Resultados Electorales",
-        "organismo": "Dirección Nacional Electoral",
-        "description": "Resultados provisionales de las elecciones nacionales históricas.",
-        "base_url": "",
-        "docs_url": "https://resultados.mininterior.gob.ar/desarrollo",
-        "acceso": "Libre, sin registro",
-    },
-    {
-        "title": "Geoservicios del IGN",
-        "organismo": "Instituto Geográfico Nacional",
-        "description": "Capas geográficas oficiales por WMS y WFS: límites, hidrografía, vías de comunicación y más.",
-        "base_url": "https://wms.ign.gob.ar/geoserver/ows",
-        "docs_url": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/ServiciosOGC",
-        "acceso": "Libre, sin registro",
-    },
-    {
-        "title": "Web Services de ARCA",
-        "organismo": "Agencia de Recaudación y Control Aduanero",
-        "description": "Factura electrónica, padrones de contribuyentes y otros servicios tributarios y aduaneros (SOAP).",
-        "base_url": "",
-        "docs_url": "https://www.afip.gob.ar/ws/",
-        "acceso": "Requiere certificado digital",
-    },
-    {
-        "title": "Geoservicios de Transporte",
-        "organismo": "Secretaría de Transporte",
-        "description": "Más de 180 capas por WMS: red vial y ferroviaria, puertos, aeropuertos y transporte de pasajeros.",
-        "base_url": "https://ide.transporte.gob.ar/geoserver/ows",
-        "docs_url": "https://ide.transporte.gob.ar/",
-        "acceso": "Libre, sin registro",
-    },
-    {
-        "title": "Geoservicios del Mapa Educativo",
-        "organismo": "Secretaría de Educación",
-        "description": "Establecimientos educativos de todo el país por WMS y WFS.",
-        "base_url": "https://mapa.educacion.gob.ar/geoserver/ows",
-        "docs_url": "https://mapa.educacion.gob.ar/",
-        "acceso": "Libre, sin registro",
-    },
-]
+# Los datos viven en apis.yml (junto a este archivo) o en la ruta de
+# ckanext.gobar_theme.apis_file.
 
-GOBAR_APIS_SUBNACIONALES = [
-    {
-        "title": "API Transporte",
-        "organismo": "Ciudad de Buenos Aires",
-        "description": "Posición en tiempo real de colectivos, subtes y trenes, Ecobici y estado del tránsito.",
-        "base_url": "https://apitransporte.buenosaires.gob.ar/",
-        "docs_url": "https://api-transporte.buenosaires.gob.ar/console/",
-        "acceso": "Requiere registro gratuito",
-    },
-    {
-        "title": "APIs USIG",
-        "organismo": "Ciudad de Buenos Aires",
-        "description": "Normalización y geocodificación de direcciones, callejero, búsqueda de lugares y datos útiles por dirección.",
-        "base_url": "https://ws.usig.buenosaires.gob.ar/",
-        "docs_url": "https://usig.buenosaires.gob.ar/apis/",
-        "acceso": "Libre, sin registro",
-    },
-    {
-        "title": "Geoservicios IDECOR",
-        "organismo": "Provincia de Córdoba",
-        "description": "Catastro, valuaciones, relieve, imágenes y cientos de capas provinciales por WMS y WFS.",
-        "base_url": "https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/ows",
-        "docs_url": "https://www.idecor.gob.ar/web-service-y-apis/",
-        "acceso": "Libre, sin registro",
-    },
-    {
-        "title": "Geoservicios IDESF",
-        "organismo": "Provincia de Santa Fe",
-        "description": "Capas de la Infraestructura de Datos Espaciales de Santa Fe por WMS: límites, escuelas, salud y más.",
-        "base_url": "https://aswe.santafe.gov.ar/idesf/wms",
-        "docs_url": "https://www.santafe.gob.ar/idesf/geoportal/paginas/servicios-OGC",
-        "acceso": "Libre, sin registro",
-    },
-]
+# Valores cerrados de "acceso" en las APIs: clave -> (etiqueta, requiere algo).
+# Las que requieren algo se destacan en la página; "libre" va discreto.
+GOBAR_APIS_ACCESO = {
+    "libre": ("Libre, sin registro", False),
+    "token": ("Requiere token gratuito", True),
+    "registro": ("Requiere registro gratuito", True),
+}
+
+_GOBAR_APIS_FILE = os.path.join(os.path.dirname(__file__), "apis.yml")
+_gobar_apis_cache: dict[str, Any] = {}
+
+
+def _gobar_api_con_acceso(api: dict[str, Any]) -> dict[str, Any]:
+    nombre = api.get("title") or "(sin title)"
+    for campo in ("title", "docs_url", "protocolo"):
+        if not api.get(campo):
+            raise ValueError(f"API {nombre!r}: falta {campo!r} en el archivo de APIs")
+    if api.get("acceso") not in GOBAR_APIS_ACCESO:
+        raise ValueError(
+            f"API {nombre!r}: acceso {api.get('acceso')!r} inválido "
+            f"(válidos: {', '.join(GOBAR_APIS_ACCESO)})"
+        )
+    label, requiere = GOBAR_APIS_ACCESO[api["acceso"]]
+    # Familia para el filtro "Tipo" de la página: geoservicios OGC o REST.
+    tipo = "geo" if "WMS" in api["protocolo"] else "rest"
+    return {"base_url": "", **api, "acceso_label": label, "acceso_requiere": requiere, "tipo": tipo}
 
 
 def gobar_apis_list() -> list[dict[str, Any]]:
-    """Grupos de la página /apis: las de la Dirección, otros organismos
-    nacionales y provincias/municipios."""
-    propias = [
-        {
-            "title": "Series de Tiempo",
-            "description": "Indicadores de toda la Administración Pública Nacional con su evolución en el tiempo, filtrables y agregables.",
-            "base_url": "https://apis.datos.gob.ar/series/api/",
-            "docs_url": "https://datosgobar.github.io/series-tiempo-ar-api/",
-            "acceso": "Libre, sin registro",
-        },
-        {
-            "title": "Georef",
-            "description": "Normaliza y geocodifica provincias, departamentos, municipios, localidades, calles y direcciones.",
-            "base_url": "https://apis.datos.gob.ar/georef/api/",
-            "docs_url": "https://datosgobar.github.io/georef-ar-api/",
-            "acceso": "Libre, sin registro",
-        },
-    ]
-    return [
-        {"id": "propias", "title": "De la Dirección de Datos Abiertos", "apis": propias},
-        {"id": "nacionales", "title": "De otros organismos nacionales", "apis": GOBAR_APIS_NACIONALES},
-        {"id": "subnacionales", "title": "De provincias y municipios", "apis": GOBAR_APIS_SUBNACIONALES},
-    ]
+    """Grupos de la página /apis, leídos del YAML y cacheados por mtime."""
+    path = toolkit.config.get("ckanext.gobar_theme.apis_file") or _GOBAR_APIS_FILE
+    mtime = os.path.getmtime(path)
+    if _gobar_apis_cache.get("key") != (path, mtime):
+        with open(path, encoding="utf-8") as f:
+            grupos = yaml.safe_load(f) or []
+        _gobar_apis_cache["key"] = (path, mtime)
+        _gobar_apis_cache["data"] = [
+            {**g, "apis": [_gobar_api_con_acceso(a) for a in g.get("apis") or []]}
+            for g in grupos
+        ]
+    return _gobar_apis_cache["data"]
 
 
 def gobar_get_config(key: str, default: str = "") -> str:

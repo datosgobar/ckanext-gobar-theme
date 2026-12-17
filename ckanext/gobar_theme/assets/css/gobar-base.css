@@ -511,22 +511,51 @@ img[src$="/placeholder-organization.png"] { object-position: -99999px 0; backgro
    Una columna; cada API es una fila separada por filetes: texto a la
    izquierda, URL base + acciones a la derecha. Apila en mobile. */
 .gobar-apis { padding: 48px 0 72px; background: var(--gobar-blanco); }
-.gobar-apis-intro { max-width: 44em; margin-bottom: 40px; }
+/* Cabecera: intro a la izquierda, filtros a la derecha. */
+/* Cabecera: título, subtítulo y debajo los filtros, con el conteo a la derecha. */
+.gobar-apis-head { margin-bottom: 36px; }
 .gobar-apis-intro h1 { color: var(--gobar-heading); font-size: 32px; font-weight: 700; margin: 0 0 12px; }
-.gobar-apis-intro p { color: var(--gobar-gris-oscuro); font-size: 16px; line-height: 1.6; margin: 0; }
+.gobar-apis-intro p { color: var(--gobar-gris-oscuro); font-size: 16px; line-height: 1.6; margin: 0; max-width: 44em; }
+.gobar-apis-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 28px 0 0; }
+.gobar-apis-filtros[hidden] { display: none; }
+.gobar-apis-filtro { display: flex; flex-direction: column; gap: 4px; margin: 0; font-weight: 400; }
+.gobar-apis-filtro::after { content: none; }  /* CKAN agrega ":" a los label */
+.gobar-apis-filtro span { font-size: 13px; font-weight: 600; color: var(--gobar-heading); }
+.gobar-apis-filtro select { width: auto; min-width: 11rem; height: 38px; font-size: 14px; }
+.gobar-apis-resultado { font-size: 13px; color: #555555; margin: 0 0 10px auto; white-space: nowrap; }
+.gobar-apis-vacio { padding: 24px 0; color: #555555; }
+/* Grupos y filas: nombre y organismo | descripción | tipo, acceso y acciones. */
 .gobar-apis-grupo + .gobar-apis-grupo { margin-top: 48px; }
-.gobar-apis-grupo h2 { color: var(--gobar-heading); font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+.gobar-apis-grupo[hidden] { display: none; }
+/* Categoría como rótulo de sección (mismo estilo que .gobar-section-label),
+   para que no compita con el nombre de cada API. */
+.gobar-apis-grupo h2 { display: flex; align-items: center; gap: 12px; color: var(--gobar-primary); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.gobar-apis-grupo h2::after { content: ""; flex: 1; height: 1px; background: var(--gobar-border-soft); }
 .gobar-apis-lista { list-style: none; margin: 0; padding: 0; }
-.gobar-api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 12px 40px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--gobar-border-soft); }
+.gobar-api { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 22rem); gap: 12px 40px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--gobar-border-soft); }
+.gobar-api[hidden] { display: none; }
+.gobar-api-info { display: contents; }
 .gobar-api h3 { color: var(--gobar-heading); font-size: 17px; font-weight: 700; margin: 0 0 4px; }
 .gobar-api p { color: var(--gobar-gris-oscuro); font-size: 14px; line-height: 1.55; margin: 0; }
-.gobar-api .gobar-api-meta { font-size: 13px; color: var(--gobar-gris); margin-bottom: 6px; }
-.gobar-api-meta span + span::before { content: "·"; margin: 0 8px; }
+/* #666 sobre blanco: 5.7:1 (AA). --gobar-gris (#888) da 3.5:1 y no alcanza. */
+.gobar-api .gobar-api-meta { font-size: 13px; color: #666666; }
+.gobar-api-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.gobar-api-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.4; padding: 2px 8px; border-radius: 3px; color: #555555; background: var(--gobar-gris-bg); }
+.gobar-api-tag-protocolo { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--gobar-heading); }
+.gobar-api-tag-requiere { color: #7A4A00; background: #FFF4E0; font-weight: 600; }
+.gobar-api-tag-requiere .fa { font-size: 11px; }
+.gobar-apis-grupo { scroll-margin-top: 24px; }
 .gobar-api-acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .gobar-api-url { font-size: 13px; color: var(--gobar-negro); background: none; padding: 0; overflow-wrap: anywhere; user-select: all; }
+.gobar-api-host { white-space: nowrap; }
 .gobar-api-botones { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
 .gobar-api-docs { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--gobar-interactive); }
 .gobar-api-docs .fa { font-size: 12px; }
+@media (max-width: 1199.98px) {
+  .gobar-api { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+  .gobar-api-info { display: block; }
+  .gobar-api-desc { margin-top: 8px !important; }
+}
 @media (max-width: 767.98px) {
   .gobar-apis { padding: 32px 0 56px; }
   .gobar-apis-intro h1 { font-size: 26px; }

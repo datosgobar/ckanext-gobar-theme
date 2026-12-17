@@ -247,3 +247,17 @@ def test_org_tree_prune_sin_coincidencias_y_sin_mutar():
     assert helpers.gobar_org_tree_prune(top_nodes, {"no_existe"}) == []
     helpers.gobar_org_tree_prune(top_nodes, {"aduana"})
     assert len(by_name["economia"]["children"]) == 2
+
+
+def test_apis_yaml_carga_y_valida(monkeypatch):
+    monkeypatch.setattr(helpers.toolkit, "config", {})
+    grupos = helpers.gobar_apis_list()
+    assert [g["id"] for g in grupos] == ["propias", "nacionales", "subnacionales"]
+    for g in grupos:
+        for api in g["apis"]:
+            assert api["acceso"] in helpers.GOBAR_APIS_ACCESO
+
+
+def test_apis_acceso_invalido_nombra_la_api():
+    with pytest.raises(ValueError, match="'X'"):
+        helpers._gobar_api_con_acceso({"title": "X", "protocolo": "REST", "docs_url": "u", "acceso": "pago"})
