@@ -507,16 +507,18 @@ img[src$="/placeholder-organization.png"] { object-position: -99999px 0; backgro
 .module-resource .actions .btn-success .fa-flask { font-size: inherit; }
 .module-resource .actions .btn-success .fa-flask::before { content: "\f121"; }  /* fa-code */
 
+/* ── Cabecera de página con bloque de color (Recursos, APIs) ── */
+.gobar-page-hero { background-color: var(--gobar-primary); color: #fff; padding: 40px 0 32px; }
+.gobar-page-hero h1 { margin: 0 0 8px; font-size: 2rem; font-weight: 700; color: #fff; }
+.gobar-page-hero p { margin: 0; font-size: 1.05rem; opacity: 0.85; }
+
 /* ── Página /apis (perfil datosgobar, templates/apis/index.html) ──
    Una columna; cada API es una fila separada por filetes: texto a la
    izquierda, URL base + acciones a la derecha. Apila en mobile. */
-.gobar-apis { padding: 48px 0 72px; background: var(--gobar-blanco); }
-/* Cabecera: intro a la izquierda, filtros a la derecha. */
-/* Cabecera: título, subtítulo y debajo los filtros, con el conteo a la derecha. */
-.gobar-apis-head { margin-bottom: 36px; }
-.gobar-apis-intro h1 { color: var(--gobar-heading); font-size: 32px; font-weight: 700; margin: 0 0 12px; }
-.gobar-apis-intro p { color: var(--gobar-gris-oscuro); font-size: 16px; line-height: 1.6; margin: 0; max-width: 44em; }
-.gobar-apis-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 28px 0 0; }
+.gobar-apis { padding: 0 0 72px; background: var(--gobar-blanco); }
+.gobar-apis > .container { padding-top: 32px; }
+/* Filtros debajo del bloque de color, con el conteo a la derecha. */
+.gobar-apis-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 36px; }
 .gobar-apis-filtros[hidden] { display: none; }
 .gobar-apis-filtro { display: flex; flex-direction: column; gap: 4px; margin: 0; font-weight: 400; }
 .gobar-apis-filtro::after { content: none; }  /* CKAN agrega ":" a los label */
@@ -555,7 +557,6 @@ img[src$="/placeholder-organization.png"] { object-position: -99999px 0; backgro
   .gobar-api-desc { margin-top: 8px !important; }
 }
 @media (max-width: 767.98px) {
-  .gobar-apis { padding: 32px 0 56px; }
-  .gobar-apis-intro h1 { font-size: 26px; }
+  .gobar-apis { padding: 0 0 56px; }
   .gobar-api { grid-template-columns: minmax(0, 1fr); }
 }
