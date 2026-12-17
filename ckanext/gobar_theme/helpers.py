@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import quote
 
@@ -560,12 +560,33 @@ def gobar_featured_datasets(limit: int | None = None) -> list[dict[str, Any]]:
     try:
         result = toolkit.get_action("package_search")(
             {"ignore_auth": True},
-            {"rows": limit, "sort": "metadata_modified desc",
+            {"rows": limit,
+             # Misma fecha que "Última actualización" en las tarjetas y en
+             # el dataset; los que no tienen dataset_modified van al final.
+             "sort": "dataset_modified_date desc, metadata_modified desc",
              "include_private": False},
         )
         return result.get("results", [])
     except Exception:
         return []
+
+
+def gobar_solr_date(value: Any) -> str | None:
+    """Fecha ISO en el formato que exige un campo date de Solr (UTC, con Z).
+
+    Acepta "2024-03-15", "2024-03-15T10:23:45", con microsegundos o con
+    zona horaria. Las fechas sin zona se toman como UTC. Si no se puede
+    interpretar, devuelve None (no se indexa).
+    """
+    if not value or not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def gobar_format_date(date_str: str | None, fmt: str = "%d-%m-%Y") -> str:
