@@ -65,6 +65,18 @@
     description: Crédito, recursos y ejecución física y financiera del Presupuesto Nacional.
     docs_url: https://www.presupuestoabierto.gob.ar/api/
     acceso: token
+  - title: Resultados Electorales
+    protocolo: REST
+    organismo: Dirección Nacional Electoral
+    description: Resultados de elecciones nacionales por categoría, distrito, sección y mesa, con históricos desde 2011.
+    docs_url: https://resultados.mininterior.gob.ar/desarrollo
+    acceso: libre
+  - title: 'INA: Datos hidrológicos'
+    protocolo: REST
+    organismo: Instituto Nacional del Agua
+    description: Alturas y caudales de ríos, precipitaciones y pronósticos hidrológicos de la Cuenca del Plata, por estación.
+    docs_url: https://www.argentina.gob.ar/ina/recursos/aplicacionweb-datos-hidrologicos
+    acceso: libre
   - title: Geoservicios del IGN
     protocolo: WMS · WFS
     organismo: Instituto Geográfico Nacional
@@ -82,6 +94,12 @@
     organismo: Secretaría de Educación
     description: Establecimientos educativos de todo el país por WMS y WFS.
     docs_url: https://mapa.educacion.gob.ar/
+    acceso: libre
+  - title: Geoservicios de la CONAE
+    protocolo: WMS · WFS
+    organismo: Comisión Nacional de Actividades Espaciales
+    description: 'Capas satelitales por WMS y WFS: emergencias, focos de calor, humedad de suelo, inundaciones y cenizas volcánicas.'
+    docs_url: https://catalogos.conae.gov.ar/catalogo/catalogoGeoServiciosOGC.html
     acceso: libre
 - id: subnacionales
   title: De provincias y municipios
