@@ -61,21 +61,10 @@
                 {% if api.acceso_requiere %}<i class="fa fa-key" aria-hidden="true"></i> {% endif %}{{ api.acceso_label }}
               </li>
             </ul>
-            {% if api.base_url %}
-            {# El host no se corta (evita "idecor-" / "ws…", que parece separación
-               en sílabas); el path puede pasar a la línea siguiente. #}
-            {% set partes = api.base_url.split('/', 3) %}
-            <code class="gobar-api-url"><span class="gobar-api-host">{{ partes[0] }}//{{ partes[2] }}/</span>{% if partes|length > 3 and partes[3] %}<wbr>{{ partes[3] }}{% endif %}</code>
-            {% endif %}
             <div class="gobar-api-botones">
               <a class="gobar-api-docs" href="{{ api.docs_url }}" target="_blank" rel="noopener noreferrer">
                 Documentación <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (se abre en otra pestaña)</span>
               </a>
-              {% if api.base_url %}
-              <button type="button" class="btn btn-sm gobar-copiar" data-gobar-copiar="{{ api.base_url }}" data-copiado="URL copiada" aria-label="Copiar la URL base de {{ api.title }}">
-                <i class="fa fa-copy" aria-hidden="true"></i> <span class="gobar-copiar-label" aria-live="polite">Copiar URL</span>
-              </button>
-              {% endif %}
             </div>
           </div>
         </li>

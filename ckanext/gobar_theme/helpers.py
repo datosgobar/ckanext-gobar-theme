@@ -291,7 +291,7 @@ def _gobar_api_con_acceso(api: dict[str, Any]) -> dict[str, Any]:
     label, requiere = GOBAR_APIS_ACCESO[api["acceso"]]
     # Familia para el filtro "Tipo" de la página: geoservicios OGC o REST.
     tipo = "geo" if "WMS" in api["protocolo"] else "rest"
-    return {"base_url": "", **api, "acceso_label": label, "acceso_requiere": requiere, "tipo": tipo}
+    return {**api, "acceso_label": label, "acceso_requiere": requiere, "tipo": tipo}
 
 
 def gobar_apis_list() -> list[dict[str, Any]]:
