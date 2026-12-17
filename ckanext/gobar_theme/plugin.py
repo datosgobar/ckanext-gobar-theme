@@ -251,4 +251,11 @@ class GobarThemePlugin(plugins.SingletonPlugin, DefaultTranslation):
         provincias = provincias_from_index(pkg_dict)
         if provincias:
             pkg_dict["vocab_provincias"] = provincias
+        # dataset_modified (fecha de los datos, la que se muestra como
+        # "Última actualización") viaja como extra de texto y no se puede
+        # ordenar. Se copia a ``dataset_modified_date`` (dinámico ``*_date``
+        # del schema Solr de CKAN) para ordenar por la misma fecha que se ve.
+        fecha = gobar_helpers.gobar_solr_date(pkg_dict.get("dataset_modified"))
+        if fecha:
+            pkg_dict["dataset_modified_date"] = fecha
         return pkg_dict

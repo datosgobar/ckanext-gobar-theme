@@ -102,9 +102,29 @@ def test_dedupe_top_nodes_usa_arbol_global_no_la_pagina(monkeypatch):
     assert names == ["salud"]  # super_seguros se filtra aunque su padre no esté en esta página
 
 
+# ── gobar_solr_date ──
+# Copia dataset_modified a un campo date de Solr para poder ordenar por la
+# misma fecha que se muestra como "Última actualización".
+
+@pytest.mark.parametrize("valor,esperado", [
+    ("2024-03-15", "2024-03-15T00:00:00Z"),
+    ("2024-03-15T10:23:45", "2024-03-15T10:23:45Z"),
+    ("2024-03-15T10:23:45.123456", "2024-03-15T10:23:45Z"),
+    ("2024-03-15T10:23:45Z", "2024-03-15T10:23:45Z"),
+    ("2024-03-15T10:23:45-03:00", "2024-03-15T13:23:45Z"),
+])
+def test_solr_date_formatos(valor, esperado):
+    assert helpers.gobar_solr_date(valor) == esperado
+
+
+@pytest.mark.parametrize("basura", [None, "", "no es fecha", 20240315])
+def test_solr_date_basura_no_se_indexa(basura):
+    assert helpers.gobar_solr_date(basura) is None
+
+
 # ── gobar_format_date ──
 # Es la función que renderiza la fecha en la tarjeta de dataset
-# (package.metadata_modified) y en el listado de recursos
+# (package.dataset_modified) y en el listado de recursos
 # (resource.last_modified). Los casos son los formatos que efectivamente
 # emite CKAN, más la basura que puede llegar de un harvest.
 
