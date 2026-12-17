@@ -142,6 +142,9 @@ class GobarThemePlugin(plugins.SingletonPlugin, DefaultTranslation):
         # propio): vacío = no se muestra. Ej. MAGyP: "En este portal podrás
         # obtener datos numéricos y estadísticos del sector agropecuario..."
         declaration.declare(key.ckanext.gobar_theme.subtitle, "")
+        # Ruta absoluta a un YAML con las APIs de /apis; vacío = el apis.yml
+        # del paquete.
+        declaration.declare(key.ckanext.gobar_theme.apis_file, "")
         # Colores (hex #rgb/#rrggbb) por encima del preset del perfil; vacíos
         # = usar el preset. Ver el modelo en gobar-base.css ("VARIABLES") y
         # docs/personalizacion.md. color_primary/color_primary_dark quedan
@@ -251,4 +254,11 @@ class GobarThemePlugin(plugins.SingletonPlugin, DefaultTranslation):
         provincias = provincias_from_index(pkg_dict)
         if provincias:
             pkg_dict["vocab_provincias"] = provincias
+        # dataset_modified (fecha de los datos, la que se muestra como
+        # "Última actualización") viaja como extra de texto y no se puede
+        # ordenar. Se copia a ``dataset_modified_date`` (dinámico ``*_date``
+        # del schema Solr de CKAN) para ordenar por la misma fecha que se ve.
+        fecha = gobar_helpers.gobar_solr_date(pkg_dict.get("dataset_modified"))
+        if fecha:
+            pkg_dict["dataset_modified_date"] = fecha
         return pkg_dict

@@ -1,0 +1,143 @@
+# APIs de la página /apis (solo perfil datosgobar). Editá este archivo y
+# recargá CKAN; no hace falta tocar código. Para usar otro archivo sin tocar
+# el paquete: ckanext.gobar_theme.apis_file = /ruta/absoluta/apis.yml
+#
+# Lista de grupos, en el orden en que se muestran:
+#   id     identificador del grupo (se usa en el filtro de la página)
+#   title  título del grupo
+#   short  nombre corto, para el filtro
+#   apis   lista de APIs del grupo, cada una con:
+#     title        nombre (obligatorio)
+#     protocolo    REST, WMS, "WMS · WFS"... (obligatorio). Si contiene WMS,
+#                  la API se filtra como geoservicio; si no, como REST.
+#     organismo    (opcional) organismo responsable o fuente
+#     description  qué ofrece
+#     docs_url     documentación (obligatorio)
+#     acceso       libre | token | registro (obligatorio)
+#
+# No se listan APIs CKAN: ni la de este portal ni las de otros portales.
+
+- id: propias
+  title: De la Dirección de Datos Abiertos
+  short: Dirección de Datos Abiertos
+  apis:
+  - title: Series de Tiempo
+    protocolo: REST
+    description: Indicadores de toda la Administración Pública Nacional con su evolución en el tiempo, filtrables y agregables.
+    docs_url: https://datosgobar.github.io/series-tiempo-ar-api/
+    acceso: libre
+  - title: Georef
+    protocolo: REST
+    description: Normaliza y geocodifica provincias, departamentos, municipios, localidades, calles y direcciones.
+    docs_url: https://datosgobar.github.io/georef-ar-api/
+    acceso: libre
+- id: nacionales
+  title: De otros organismos nacionales
+  short: Nacionales
+  apis:
+  - title: 'BCRA: Estadísticas monetarias'
+    protocolo: REST
+    organismo: Banco Central de la República Argentina
+    description: Principales variables monetarias y financieras (reservas, base monetaria, tasas, inflación) con series históricas.
+    docs_url: https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/principales-variables-v4.pdf
+    acceso: libre
+  - title: 'BCRA: Estadísticas cambiarias'
+    protocolo: REST
+    organismo: Banco Central de la República Argentina
+    description: Cotizaciones oficiales de todas las divisas por fecha, con series históricas.
+    docs_url: https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/estadisticascambiarias-v1.pdf
+    acceso: libre
+  - title: 'BCRA: Régimen de Transparencia'
+    protocolo: REST
+    organismo: Banco Central de la República Argentina
+    description: 'Comisiones y condiciones de productos bancarios: cajas de ahorro, plazos fijos, préstamos y tarjetas, por entidad.'
+    docs_url: https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/regimen-transparencia-v1.pdf
+    acceso: libre
+  - title: Catálogo API-INDEC
+    protocolo: REST
+    organismo: Instituto Nacional de Estadística y Censos
+    description: Estadísticas oficiales del INDEC para integrar en tableros, análisis y sistemas.
+    docs_url: https://api.indec.gob.ar/
+    acceso: token
+  - title: Presupuesto Abierto
+    protocolo: REST
+    organismo: Oficina Nacional de Presupuesto
+    description: Crédito, recursos y ejecución física y financiera del Presupuesto Nacional.
+    docs_url: https://www.presupuestoabierto.gob.ar/api/
+    acceso: token
+  - title: Resultados Electorales
+    protocolo: REST
+    organismo: Dirección Nacional Electoral
+    description: Resultados de elecciones nacionales por categoría, distrito, sección y mesa, con históricos desde 2011.
+    docs_url: https://resultados.mininterior.gob.ar/desarrollo
+    acceso: libre
+  - title: 'INA: Datos hidrológicos'
+    protocolo: REST
+    organismo: Instituto Nacional del Agua
+    description: Alturas y caudales de ríos, precipitaciones y pronósticos hidrológicos de la Cuenca del Plata, por estación.
+    docs_url: https://www.argentina.gob.ar/ina/recursos/aplicacionweb-datos-hidrologicos
+    acceso: libre
+  - title: Geoservicios del IGN
+    protocolo: WMS · WFS
+    organismo: Instituto Geográfico Nacional
+    description: 'Capas geográficas oficiales por WMS y WFS: límites, hidrografía, vías de comunicación y más.'
+    docs_url: https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/ServiciosOGC
+    acceso: libre
+  - title: Geoservicios de Transporte
+    protocolo: WMS
+    organismo: Secretaría de Transporte
+    description: 'Más de 180 capas por WMS: red vial y ferroviaria, puertos, aeropuertos y transporte de pasajeros.'
+    docs_url: https://ide.transporte.gob.ar/
+    acceso: libre
+  - title: Geoservicios del Mapa Educativo
+    protocolo: WMS · WFS
+    organismo: Secretaría de Educación
+    description: Establecimientos educativos de todo el país por WMS y WFS.
+    docs_url: https://mapa.educacion.gob.ar/
+    acceso: libre
+  - title: Geoservicios de la CONAE
+    protocolo: WMS · WFS
+    organismo: Comisión Nacional de Actividades Espaciales
+    description: 'Capas satelitales por WMS y WFS: emergencias, focos de calor, humedad de suelo, inundaciones y cenizas volcánicas.'
+    docs_url: https://catalogos.conae.gov.ar/catalogo/catalogoGeoServiciosOGC.html
+    acceso: libre
+- id: subnacionales
+  title: De provincias y municipios
+  short: Provincias y municipios
+  apis:
+  - title: API Transporte
+    protocolo: REST
+    organismo: Ciudad de Buenos Aires
+    description: Posición en tiempo real de colectivos, subtes y trenes, Ecobici y estado del tránsito.
+    docs_url: https://api-transporte.buenosaires.gob.ar/console/
+    acceso: registro
+  - title: 'USIG: Normalización de direcciones'
+    protocolo: REST
+    organismo: Ciudad de Buenos Aires
+    description: Normaliza y geocodifica direcciones, convierte coordenadas y devuelve calles adyacentes.
+    docs_url: https://usig.buenosaires.gob.ar/apis/
+    acceso: libre
+  - title: 'USIG: Geocodificador'
+    protocolo: REST
+    organismo: Ciudad de Buenos Aires
+    description: Geocodificación directa e inversa de direcciones y búsqueda por sección, manzana y parcela.
+    docs_url: https://usig.buenosaires.gob.ar/apis/
+    acceso: libre
+  - title: 'USIG: Datos útiles'
+    protocolo: REST
+    organismo: Ciudad de Buenos Aires
+    description: Dada una dirección o coordenada, devuelve comuna, barrio, comisaría, hospital de referencia y otros datos.
+    docs_url: https://usig.buenosaires.gob.ar/apis/
+    acceso: libre
+  - title: 'USIG: Búsqueda de lugares (EPOK)'
+    protocolo: REST
+    organismo: Ciudad de Buenos Aires
+    description: 'Busca por texto lugares de la Ciudad por categoría: escuelas, hospitales, museos, oficinas públicas y más.'
+    docs_url: https://usig.buenosaires.gob.ar/apis/
+    acceso: libre
+  - title: Geoservicios IDECOR
+    protocolo: WMS · WFS
+    organismo: Provincia de Córdoba
+    description: Catastro, valuaciones, relieve, imágenes y cientos de capas provinciales por WMS y WFS.
+    docs_url: https://www.idecor.gob.ar/web-service-y-apis/
+    acceso: libre
