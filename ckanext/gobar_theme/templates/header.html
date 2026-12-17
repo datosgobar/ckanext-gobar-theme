@@ -40,6 +40,11 @@
     <a class="nav-link" href="{{ h.url_for('series.series') }}">Series</a>
   </li>
   {% endif %}
+  {% if h.gobar_is_datosgobar() %}
+  <li class="nav-item{% if request.path.startswith('/apis') %} active{% endif %}">
+    <a class="nav-link" href="{{ h.url_for('apis.apis') }}">APIs</a>
+  </li>
+  {% endif %}
   <li class="nav-item{% if request.path.startswith('/about') %} active{% endif %}">
     <a class="nav-link" href="{{ h.url_for('home.about') }}">Acerca</a>
   </li>

@@ -298,3 +298,19 @@ El theme viejo (`portal-andino-theme`) se configuraba desde un panel
    `get_helpers()`.
 4. Usarlo desde los templates que correspondan.
 5. Agregar un test en `tests/test_helpers.py` y documentarla acá.
+
+## Página /apis (perfil `datosgobar`)
+
+La lista de APIs vive en `ckanext/gobar_theme/apis.yml`: grupos en orden y,
+dentro de cada uno, sus APIs. El comentario al principio del archivo explica
+cada campo; `acceso` admite `libre`, `token` o `registro`, y las APIs cuyo
+`protocolo` contiene `WMS` se filtran como geoservicios. Para sumar o
+corregir una API alcanza con editar el archivo y recargar CKAN; un campo
+obligatorio faltante o un `acceso` inválido da un error que nombra la API.
+
+Para usar una lista propia sin tocar el paquete:
+
+```ini
+ckanext.gobar_theme.apis_file = /srv/app/apis.yml
+# o en .env: CKANEXT__GOBAR_THEME__APIS_FILE=/srv/app/apis.yml
+```

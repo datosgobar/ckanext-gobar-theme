@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import quote
+
+import yaml
 
 import ckan.plugins.toolkit as toolkit
 import ckan.model as model
@@ -257,6 +260,53 @@ def gobar_comunidad_list() -> list[dict[str, str]]:
             "url": "https://www.argentina.gob.ar/datos-abiertos/contacto",
         },
     ]
+
+
+# ── Contenido de /apis (solo perfil datosgobar) ──
+# Los datos viven en apis.yml (junto a este archivo) o en la ruta de
+# ckanext.gobar_theme.apis_file.
+
+# Valores cerrados de "acceso" en las APIs: clave -> (etiqueta, requiere algo).
+# Las que requieren algo se destacan en la página; "libre" va discreto.
+GOBAR_APIS_ACCESO = {
+    "libre": ("Libre, sin registro", False),
+    "token": ("Requiere token gratuito", True),
+    "registro": ("Requiere registro gratuito", True),
+}
+
+_GOBAR_APIS_FILE = os.path.join(os.path.dirname(__file__), "apis.yml")
+_gobar_apis_cache: dict[str, Any] = {}
+
+
+def _gobar_api_con_acceso(api: dict[str, Any]) -> dict[str, Any]:
+    nombre = api.get("title") or "(sin title)"
+    for campo in ("title", "docs_url", "protocolo"):
+        if not api.get(campo):
+            raise ValueError(f"API {nombre!r}: falta {campo!r} en el archivo de APIs")
+    if api.get("acceso") not in GOBAR_APIS_ACCESO:
+        raise ValueError(
+            f"API {nombre!r}: acceso {api.get('acceso')!r} inválido "
+            f"(válidos: {', '.join(GOBAR_APIS_ACCESO)})"
+        )
+    label, requiere = GOBAR_APIS_ACCESO[api["acceso"]]
+    # Familia para el filtro "Tipo" de la página: geoservicios OGC o REST.
+    tipo = "geo" if "WMS" in api["protocolo"] else "rest"
+    return {"base_url": "", **api, "acceso_label": label, "acceso_requiere": requiere, "tipo": tipo}
+
+
+def gobar_apis_list() -> list[dict[str, Any]]:
+    """Grupos de la página /apis, leídos del YAML y cacheados por mtime."""
+    path = toolkit.config.get("ckanext.gobar_theme.apis_file") or _GOBAR_APIS_FILE
+    mtime = os.path.getmtime(path)
+    if _gobar_apis_cache.get("key") != (path, mtime):
+        with open(path, encoding="utf-8") as f:
+            grupos = yaml.safe_load(f) or []
+        _gobar_apis_cache["key"] = (path, mtime)
+        _gobar_apis_cache["data"] = [
+            {**g, "apis": [_gobar_api_con_acceso(a) for a in g.get("apis") or []]}
+            for g in grupos
+        ]
+    return _gobar_apis_cache["data"]
 
 
 def gobar_get_config(key: str, default: str = "") -> str:
@@ -674,6 +724,7 @@ def get_helpers() -> dict[str, Any]:
         "gobar_format_date": gobar_format_date,
         "gobar_productos_list": gobar_productos_list,
         "gobar_comunidad_list": gobar_comunidad_list,
+        "gobar_apis_list": gobar_apis_list,
         # Facetas
         "gobar_facet_label": gobar_facet_label,
     }
