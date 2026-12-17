@@ -546,8 +546,6 @@ img[src$="/placeholder-organization.png"] { object-position: -99999px 0; backgro
 .gobar-api-tag-requiere .fa { font-size: 11px; }
 .gobar-apis-grupo { scroll-margin-top: 24px; }
 .gobar-api-acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.gobar-api-url { font-size: 13px; color: var(--gobar-negro); background: none; padding: 0; overflow-wrap: anywhere; user-select: all; }
-.gobar-api-host { white-space: nowrap; }
 .gobar-api-botones { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
 .gobar-api-docs { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--gobar-interactive); }
 .gobar-api-docs .fa { font-size: 12px; }
