@@ -13,3 +13,4 @@ gobar_theme_js:
   contents:
     - js/gobar-home.js
     - js/gobar-copiar.js
+    - js/gobar-apis.js
