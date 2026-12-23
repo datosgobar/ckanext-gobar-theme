@@ -47,6 +47,12 @@
     description: Cotizaciones oficiales de todas las divisas por fecha, con series históricas.
     docs_url: https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/estadisticascambiarias-v1.pdf
     acceso: libre
+  - title: 'BCRA: Indicadores cambiarios'
+    protocolo: REST
+    organismo: Banco Central de la República Argentina
+    description: Ingresos y egresos mensuales del mercado de cambios y del balance cambiario, por concepto y por sector.
+    docs_url: https://www.bcra.gob.ar/documentacion-apis/?fileName=indicadorescambiarios-v1
+    acceso: libre
   - title: 'BCRA: Régimen de Transparencia'
     protocolo: REST
     organismo: Banco Central de la República Argentina
