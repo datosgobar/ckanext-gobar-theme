@@ -141,6 +141,12 @@
     description: 'Busca por texto lugares de la Ciudad por categoría: escuelas, hospitales, museos, oficinas públicas y más.'
     docs_url: https://usig.buenosaires.gob.ar/apis/
     acceso: libre
+  - title: Geoservicios IDECABA
+    protocolo: WMS · WFS
+    organismo: Ciudad de Buenos Aires
+    description: Capas geográficas oficiales de la Ciudad por WMS y WFS, de la Infraestructura de Datos Espaciales porteña.
+    docs_url: https://idecaba.buenosaires.gob.ar/Recursos/Geoservicios
+    acceso: libre
   - title: Geoservicios IDECOR
     protocolo: WMS · WFS
     organismo: Provincia de Córdoba
